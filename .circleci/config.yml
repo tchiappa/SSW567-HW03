@@ -1,0 +1,19 @@
+version: 2.1
+
+jobs:
+  build-and-test:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - checkout
+      - run:
+          name: Install dependencies
+          command: pip install requests pytest
+      - run:
+          name: Run tests
+          command: python -m pytest main_test.py
+
+workflows:
+  build-and-test:
+    jobs:
+      - build-and-test
